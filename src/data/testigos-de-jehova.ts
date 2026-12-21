@@ -49,9 +49,9 @@ const p = (texto: string): Bloque => ({ tipo: "parrafo", texto });
 export const intro: Intro = {
   kicker: "Guía informativa",
   titulo: "Testigos de Jehová: quiénes son, qué creen y cómo viven",
-  tituloSeo: "Testigos de Jehová: quiénes son y qué creen",
+  tituloSeo: "¿Quiénes son los Testigos de Jehová y en qué creen?",
   descripcion:
-    "Quiénes son los Testigos de Jehová, qué creen y cómo viven. Una explicación sencilla de su organización y sus normas desde la perspectiva de la AEVTJ.",
+    "Qué creen, quién los dirige y qué normas marcan su día a día. Una explicación clara, contada también por quienes estuvieron dentro.",
   // Texto propuesto por la junta (26-10-2026), en dos párrafos.
   entradilla: [
     "Los testigos de Jehová son una organización religiosa que se identifica como cristiana y llama Jehová a Dios. Sus creencias y normas se basan en la interpretación de la Biblia que establece el Cuerpo Gobernante, un reducido grupo de hombres que dirige la organización mundial y al que consideran el instrumento de Dios para transmitir su guía.",
