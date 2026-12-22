@@ -1,5 +1,7 @@
 ---
 const gtmId = import.meta.env.PUBLIC_GTM_ID;
+// Google Analytics 4 (etiqueta de Google). ID público; se carga solo con consentimiento de cookies.
+const gaId = import.meta.env.PUBLIC_GA_ID || "G-YE1KY619D5";
 // El token de Search Console es público. Dejamos un respaldo para que el
 // despliegue no dependa de que el proveedor lea el archivo .env ignorado.
 const searchConsoleVerification =
@@ -36,6 +38,30 @@ const bingVerification =
     }
     window.addEventListener("aevtj:cookie-consent", (event) => {
       if (event.detail === "accepted") loadGoogleTagManager();
+    });
+  </script>
+)}
+
+{gaId && (
+  <script is:inline define:vars={{ gaId }}>
+    const loadGoogleAnalytics = () => {
+      if (window.__aevtjGaLoaded) return;
+      window.__aevtjGaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", gaId);
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(script);
+    };
+
+    if (localStorage.getItem("aevtj-cookie-consent") === "accepted") {
+      loadGoogleAnalytics();
+    }
+    window.addEventListener("aevtj:cookie-consent", (event) => {
+      if (event.detail === "accepted") loadGoogleAnalytics();
     });
   </script>
 )}
